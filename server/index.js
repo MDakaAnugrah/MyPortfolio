@@ -6,7 +6,7 @@ import mysql from "mysql2/promise";
 const {
   DB_HOST = "localhost",
   DB_USER = "root",
-  DB_PASS = "",
+  DB_PASS = "COBA4j4buka",
   DB_NAME = "portfolio_db",
   PORT = 3001,
 } = process.env;
@@ -28,7 +28,7 @@ app.get("/api/projects", async (_req, res) => {
     const [rows] = await pool.query(
       `SELECT id, title, description, thumbnail_url, link_url, tech_tags
        FROM projects
-       ORDER BY sort_order ASC, id ASC`
+       ORDER BY sort_order ASC, id ASC`,
     );
     res.json(rows);
   } catch (err) {

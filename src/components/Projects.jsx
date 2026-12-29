@@ -3,9 +3,10 @@ import { fallbackProjects } from "../data/fallbackProjects.js";
 import ProjectCard from "./ProjectCard.jsx";
 import Reveal from "./Reveal.jsx";
 
-// Kosong = request relatif ke /api (diproxy Vite saat dev).
-// Isi VITE_API_URL di .env frontend kalau API ada di domain lain.
+// API hanya dipakai saat development (diproxy Vite ke /api) atau kalau
+// VITE_API_URL diisi. Build produksi tanpa VITE_API_URL memakai data statis.
 const API_URL = import.meta.env.VITE_API_URL ?? "";
+const USE_API = import.meta.env.DEV || API_URL !== "";
 
 function SkeletonCard() {
   return (
@@ -25,12 +26,18 @@ export default function Projects() {
   const [status, setStatus] = useState("loading"); // loading | ready | error
 
   const load = useCallback(async (signal) => {
+    if (!USE_API) {
+      setProjects(fallbackProjects);
+      setStatus("ready");
+      return;
+    }
     setStatus("loading");
     try {
       const res = await fetch(`${API_URL}/api/projects`, { signal });
       if (!res.ok) throw new Error(`API responded ${res.status}`);
       const data = await res.json();
-      if (!Array.isArray(data) || data.length === 0) throw new Error("Empty response");
+      if (!Array.isArray(data) || data.length === 0)
+        throw new Error("Empty response");
       setProjects(data);
       setStatus("ready");
     } catch (err) {
@@ -62,7 +69,9 @@ export default function Projects() {
             role="alert"
             className="mt-10 flex flex-wrap items-center justify-between gap-4 border border-line px-4 py-3 font-mono text-xs text-muted"
           >
-            <span>Could not reach the projects API. Showing saved data instead.</span>
+            <span>
+              Could not reach the projects API. Showing saved data instead.
+            </span>
             <button
               type="button"
               onClick={() => load()}
@@ -73,7 +82,10 @@ export default function Projects() {
           </div>
         )}
 
-        <div className="mt-12 grid gap-6 md:grid-cols-2" aria-busy={status === "loading"}>
+        <div
+          className="mt-12 grid gap-6 md:grid-cols-2"
+          aria-busy={status === "loading"}
+        >
           {status === "loading"
             ? [0, 1, 2, 3].map((i) => <SkeletonCard key={i} />)
             : projects.map((project) => (
