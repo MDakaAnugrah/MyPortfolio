@@ -6,7 +6,7 @@ import mysql from "mysql2/promise";
 const {
   DB_HOST = "localhost",
   DB_USER = "root",
-  DB_PASS = "COBA4j4buka",
+  DB_PASS,
   DB_NAME = "portfolio_db",
   PORT = 3001,
 } = process.env;

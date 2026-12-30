@@ -5,11 +5,11 @@
 export const fallbackProjects = [
   {
     id: 1,
-    title: "e-Depot",
+    title: "e-Depo System V2.0",
     description:
-      "Container depot management system with JWT auth, reusable component library, and optimized MySQL reporting.",
+      "Container depot demo with role-based access, from truck check-in and survey to yard stacking, billing, and gate out.",
     thumbnail_url: "/thumbnails/edepot.jpg",
-    link_url: "https://example.com",
+    link_url: "https://edepo-system.vercel.app",
     tech_tags: "React, Express, MySQL, Tailwind",
   },
   {
@@ -24,7 +24,8 @@ export const fallbackProjects = [
   {
     id: 3,
     title: "OneBox ERP",
-    description: "Enterprise resource planning module with rigorous testing pipeline.",
+    description:
+      "Enterprise resource planning module with rigorous testing pipeline.",
     thumbnail_url: "/thumbnails/onebox.jpg",
     link_url: "https://example.com",
     tech_tags: "JavaScript, ERP",
